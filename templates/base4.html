@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Job Listings{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #333; color: white; padding: 1em; text-align: center; }
+        nav ul { list-style-type: none; padding: 0; }
+        nav ul li { display: inline; margin-right: 20px; }
+        nav a { color: white; text-decoration: none; }
+        .container { padding: 2em; }
+        footer { background-color: #333; color: white; text-align: center; padding: 1em; position: fixed; width: 100%; bottom: 0; }
+        .job-card { background: white; padding: 1em; margin-bottom: 1em; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; align-items: center; }
+        .job-card img { width: 60px; height: 60px; margin-right: 15px; }
+        .job-card .details { flex-grow: 1; }
+        .remote-tag { background-color: green; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8em; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/jobs">Job Listings</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    <footer>
+        <p>&copy; 2025 Job Listings Board</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.grade-A {
+    color: green;
+    font-weight: bold;
+}
+.grade-B {
+    color: orange;
+    font-weight: bold;
+}
+.grade-C {
+    color: red;
+    font-weight: bold;
+}

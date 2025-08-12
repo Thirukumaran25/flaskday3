@@ -1,0 +1,24 @@
+{% extends 'base6.html' %}
+
+{% block title %}Our Menu{% endblock %}
+
+{% block content %}
+    <h1>Our Menu</h1>
+    {% for category, dishes in menu.items() %}
+    <div class="category-section">
+        <h2>{{ category.replace('_', ' ').title() }}</h2>
+        {% for dish in dishes %}
+        <div class="dish-card">
+            <img src="{{ url_for('static', filename='images/' + dish.image) }}" alt="{{ dish.name }}">
+            <div class="dish-details">
+                <h3>{{ dish.name }}</h3>
+                <p>₹{{ dish.price }}</p>
+                {% if not dish.available %}
+                    <p class="out-of-stock">Out of Stock</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+{% endblock %}

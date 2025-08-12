@@ -1,0 +1,17 @@
+{% extends 'base7.html' %}
+
+{% block title %}All Blogs{% endblock %}
+
+{% block content %}
+    <h2>Recent Blog Posts</h2>
+    {% for blog in blogs %}
+    <div class="blog-card {% if blog.featured %}featured{% endif %}">
+        <img src="{{ url_for('static', filename='images/' + blog.image) }}" alt="{{ blog.title }} icon">
+        <div class="blog-details">
+            <h3>{{ blog.title }}</h3>
+            <p><strong>By:</strong> {{ blog.author }}</p>
+            <p>{{ blog.snippet }}</p>
+        </div>
+    </div>
+    {% endfor %}
+{% endblock %}

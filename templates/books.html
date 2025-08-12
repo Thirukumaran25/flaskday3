@@ -1,0 +1,20 @@
+{% extends 'base1.html' %}
+
+{% block title %}Books List{% endblock %}
+
+{% block content %}
+    <h2>Available Books</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        {% if books %}
+            {% for book in books %}
+            <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; width: 200px; text-align: center;">
+                <img src="{{ url_for('static', filename='images/' + book.cover_image) }}" alt="{{ book.title }} cover" style="width: 100%; height: auto; border-radius: 5px;">
+                <h3>{{ book.title }}</h3>
+                <p>by {{ book.author }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No books available.</p>
+        {% endif %}
+    </div>
+{% endblock %}

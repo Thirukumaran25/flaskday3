@@ -1,0 +1,21 @@
+{% extends 'base9.html' %}
+
+{% block title %}Our Products{% endblock %}
+
+{% block content %}
+    <h1>Our Products</h1>
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p class="price">₹{{ product.price }}</p>
+            {% if product.in_stock %}
+                <a href="#" class="buy-button">Buy Now</a>
+            {% else %}
+                <p class="out-of-stock">Out of Stock</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base4.html' %}
+
+{% block title %}Available Jobs{% endblock %}
+
+{% block content %}
+    <h1>Current Job Openings</h1>
+    {% for job in jobs %}
+    <div class="job-card">
+        <img src="{{ url_for('static', filename='images/' + job.logo) }}" alt="{{ job.company }} logo">
+        <div class="details">
+            <h3>{{ job.title }}</h3>
+            <p><strong>Company:</strong> {{ job.company }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            {% if job['remote'] %}
+                <span class="remote-tag">Remote</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+{% endblock %}

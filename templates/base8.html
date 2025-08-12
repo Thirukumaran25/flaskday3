@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Company Team{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #004d99; color: white; padding: 1em; text-align: center; }
+        header a { color: white; margin: 0 15px; text-decoration: none; font-size: 1.2rem; }
+        .container { max-width: 900px; margin: 20px auto; padding: 0 20px; }
+        footer { background-color: #004d99; color: white; text-align: center; padding: 1em; position: fixed; width: 100%; bottom: 0; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .member-card { background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; padding: 20px; }
+        .member-card img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
+        .team-lead { border: 3px solid gold; box-shadow: 0 0 10px gold; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/team">Team</a>
+        </nav>
+    </header>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    <footer>
+        <p>&copy; 2025 Company Team</p>
+    </footer>
+</body>
+</html>
